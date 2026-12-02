@@ -16,9 +16,11 @@ module knob_2d(grow = 0) {       // puzzle knob pointing +x from x = 0
 // End frame: origin on the track centreline at the end, +x pointing out of
 // the piece. Tab on the -y rail, matching notch in the +y rail.
 module end_add() { translate([0, -rail_c]) knob_2d(); }
-module end_cut() { translate([0,  rail_c]) mirror([1, 0]) knob_2d(dt_fit); }
+module end_cut(f = dt_fit) { translate([0,  rail_c]) mirror([1, 0]) knob_2d(f); }
 
-module track_straight_2d(n) {
+// fit0 / fit1: joint clearance at the start / end; dots0 / dots1: marking holes
+// on the tie next to each end (both only used by the test pieces).
+module track_straight_2d(n, fit0 = dt_fit, fit1 = dt_fit, dots0 = 0, dots1 = 0) {
     L = n*tie_pitch;
     difference() {
         union() {
@@ -30,8 +32,10 @@ module track_straight_2d(n) {
             translate([L, 0]) end_add();
             rotate(180) end_add();
         }
-        translate([L, 0]) end_cut();
-        rotate(180) end_cut();
+        translate([L, 0]) end_cut(fit1);
+        rotate(180) end_cut(fit0);
+        if (dots0 > 0) for (k = [1 : dots0]) translate([tie_pitch, (k - (dots0 + 1)/2)*3.2]) circle(d = 1.5, $fn = 16);
+        if (dots1 > 0) for (k = [1 : dots1]) translate([L - tie_pitch, (k - (dots1 + 1)/2)*3.2]) circle(d = 1.5, $fn = 16);
     }
 }
 
@@ -66,7 +70,9 @@ module track_curve_2d(radius, angle, left = true) {
     }
 }
 
-module track_straight(n) { linear_extrude(track_t) track_straight_2d(n); }
+module track_straight(n, fit0 = dt_fit, fit1 = dt_fit, dots0 = 0, dots1 = 0) {
+    linear_extrude(track_t) track_straight_2d(n, fit0, fit1, dots0, dots1);
+}
 module track_curve(radius = 160, angle = 45, left = true) {
     linear_extrude(track_t) track_curve_2d(radius, angle, left);
 }

@@ -51,6 +51,28 @@ expect("rod pulled out 1 mm along its axis (ridge lock)", overlap(conn, moved(se
 expect("rod lifted 1 mm out of the face (snap lips)", overlap(conn, moved(seated, tr([0, 0, 1.0]))), True)
 expect("rod through the centre hole", overlap(conn, moved(rod, tr([-20, 0, -3]), rot(np.pi/2, Y), tr([0, 0, 3]))), False)
 
+# 1b. graded test coupon: every grade must seat a rod and still hold it ------
+cp = load("coupon_socket5")
+short = load("rod_57")
+for i in range(5):
+    r = moved(short, tr([SEAT, 0, 0]), rot(np.radians(72*i), Z))
+    expect(f"test coupon grade {i + 1}: rod seated", overlap(cp, r), False)
+    expect(f"test coupon grade {i + 1}: rod lifted 1 mm (snap lips)", overlap(cp, moved(r, tr([0, 0, 1.0]))), True)
+for g in (1, 2, 3):
+    a_ = moved(load(f"coupon_interlock_{g}"), tr([0, 0, -T/2]))
+    v = overlap(a_, moved(a_, rot(np.pi/2, X), rot(np.pi, Z)))
+    ok = 0.02 < v < 5.0
+    results.append(ok)
+    print(f"{'PASS' if ok else 'FAIL'}  {f'interlock test pair grade {g} (grip bumps only)':58s} {v:7.3f} mm3")
+# joint test pieces: ends with the same number of dots mate (piece: start at x=0, end at x=40)
+ja, jb, jc = load("coupon_joint_a"), load("coupon_joint_b"), load("coupon_joint_c")
+pairs = {1: (moved(ja, rot(np.pi, Z)), jb),                                   # a start + b start
+         2: (moved(ja, tr([-40, 0, 0])), jc),                                 # a end   + c start
+         3: (moved(jb, tr([-40, 0, 0])), moved(jc, rot(np.pi, Z), tr([40, 0, 0])))}   # b end + c end
+for g, (left, right) in pairs.items():
+    expect(f"joint test grade {g}: pressed together", overlap(left, right), False)
+    expect(f"joint test grade {g}: pulled 0.6 mm apart", overlap(left, moved(right, tr([0.6, 0, 0]))), True)
+
 # 2. two interlock connectors at 90 degrees ------------------------------
 a = moved(load("connector_i5"), tr([0, 0, -T/2]))
 b = moved(a, rot(np.pi/2, X), rot(np.pi, Z))

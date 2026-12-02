@@ -40,11 +40,11 @@ module cradle_cut(fit = fit, snap = snap) {
     }
 }
 
-module ilock_slot_2d() {
-    hw = conn_t/2 + ilock_fit;
+module ilock_slot_2d(fit = ilock_fit, bump = ilock_bump) {
+    hw = conn_t/2 + fit;
     difference() {
         translate([-0.1, -hw]) square([hub_r + 3, 2*hw]);
-        for (s = [-1, 1]) translate([7, s*(hw + 0.5 - ilock_bump)]) circle(r = 0.5, $fn = 24);
+        for (s = [-1, 1]) translate([7, s*(hw + 0.5 - bump)]) circle(r = 0.5, $fn = 24);
     }
 }
 
@@ -52,7 +52,7 @@ module ilock_slot_2d() {
 // hole   : centre hole for a rod to pass through
 // slot   : interlock slot along +X (two slotted connectors slide together at
 //          90 degrees to make a 3D joint). A slotted connector has no hole.
-// fit / snap may be single numbers or one value per socket (calibration coupon).
+// fit / snap may be single numbers or one value per socket (test coupon).
 module connector(angles = [0, 45, 90, 135, 180, 225, 270, 315],
                  hole = true, slot = false, fit = fit, snap = snap) {
     function f(i) = is_list(fit) ? fit[i] : fit;

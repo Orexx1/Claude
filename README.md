@@ -7,8 +7,9 @@ Every part prints without supports on a 220 x 220 mm bed.
 ![Starter layout](layout/out/shuttle/assembly.png)
 
 **Status: designed and checked on the computer, not yet printed.** Every snap
-tolerance is a starting value. Print the calibration coupons first; the
-[print plan](docs/PRINT_PLAN.md) walks through it.
+tolerance is a starting value. Print the two
+[tolerance test plates](docs/TEST_PLATES.md) first; the
+[print plan](docs/PRINT_PLAN.md) covers everything after that.
 
 These parts use their own dimensions. They are not designed to mate with real
 K'Nex pieces.
@@ -17,6 +18,7 @@ K'Nex pieces.
 
 | Path | What it is |
 |---|---|
+| `docs/TEST_PLATES.md` | **Start here**: two tolerance test plates and how to read them |
 | `docs/PRINT_PLAN.md` | The plan: materials, slicer settings, calibration, print batches, assembly, tuning |
 | `stl/` | Every part, already exported in its print orientation |
 | `cad/` | Parametric OpenSCAD sources; all dimensions live in `cad/params.scad` |

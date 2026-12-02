@@ -24,16 +24,22 @@ module rod_clip_2d(play, snap = sad_snap) {
     }
 }
 
-module saddle_2d(riser = 0, play = slot_play) {
+// snap / bb / marks are only changed by the test pieces (marks = notches on
+// the end of the clip so the variants can be told apart).
+module saddle_2d(riser = 0, play = slot_play, snap = sad_snap, bb = barb, marks = 0) {
     seat_z = standoff + riser;                 // underside of the tie
     root_z = seat_z - fork_free;               // where the arms start to flex
     zb     = seat_z + track_t + 0.15;          // underside of the barbs
-    rod_clip_2d(play);
+    difference() {
+        rod_clip_2d(play, snap);
+        if (marks > 0) for (k = [1 : marks]) translate([-play, 0])
+            rotate(180 + (k - (marks + 1)/2)*28) translate([r_o, 0]) circle(r = 0.55, $fn = 16);
+    }
     translate([-(arm_x + arm_t), r_i + 0.3]) square([2*(arm_x + arm_t), root_z - r_i - 0.3]);
     translate([-post_w/2, r_i + 0.3]) square([post_w, seat_z - r_i - 0.3]);
     for (m = [0, 1]) mirror([m, 0]) {
         translate([arm_x, root_z - 0.01]) square([arm_t, zb + 0.9 - root_z + 0.01]);
-        polygon([[arm_x + 0.01, zb], [arm_x - barb, zb], [arm_x + 0.01, zb + 0.9]]);
+        polygon([[arm_x + 0.01, zb], [arm_x - bb, zb], [arm_x + 0.01, zb + 0.9]]);
     }
 }
 
@@ -53,7 +59,9 @@ module bumper_2d() {
     translate([-arm_x - arm_t - 0.6 - 3.0, base - 0.01]) square([3.0, fork_free + track_t + 14]);
 }
 
-module saddle(riser = 0, play = slot_play) { linear_extrude(sad_w) saddle_2d(riser, play); }
+module saddle(riser = 0, play = slot_play, snap = sad_snap, bb = barb, marks = 0) {
+    linear_extrude(sad_w) saddle_2d(riser, play, snap, bb, marks);
+}
 module bumper() { linear_extrude(sad_w) bumper_2d(); }
 module collar() { linear_extrude(4) rod_clip_2d(0, 0.5); }
 

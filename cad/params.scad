@@ -1,6 +1,6 @@
 // params.scad -- every shared dimension of the system, in millimetres.
 // Change a value here and every part follows. Tolerances marked TUNE are the
-// ones to adjust after printing the calibration coupon (see docs/PRINT_PLAN.md).
+// ones to adjust after printing the test plates (see docs/TEST_PLATES.md).
 
 $fn = 64;
 

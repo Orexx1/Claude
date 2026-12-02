@@ -409,25 +409,135 @@
   ],
   "volume_cm3": 1.248
  },
- "coupon_fit": {
+ "test_plate_A_frame": {
+  "watertight": true,
+  "bodies": 12,
+  "size_mm": [
+   138.0,
+   86.64,
+   8.0
+  ],
+  "volume_cm3": 27.07
+ },
+ "test_plate_B_track": {
+  "watertight": true,
+  "bodies": 11,
+  "size_mm": [
+   167.2,
+   105.2,
+   18.0
+  ],
+  "volume_cm3": 25.724
+ },
+ "coupon_socket5": {
   "watertight": true,
   "bodies": 1,
   "size_mm": [
-   35.96,
-   41.25,
+   41.29,
+   43.32,
    6.0
   ],
-  "volume_cm3": 3.025
+  "volume_cm3": 3.38
  },
- "coupon_interlock": {
+ "gauge_bore": {
   "watertight": true,
   "bodies": 1,
   "size_mm": [
-   33.08,
+   52.0,
+   9.0,
+   8.0
+  ],
+  "volume_cm3": 3.223
+ },
+ "coupon_interlock_1": {
+  "watertight": true,
+  "bodies": 1,
+  "size_mm": [
+   23.57,
    24.0,
    6.0
   ],
-  "volume_cm3": 2.447
+  "volume_cm3": 2.258
+ },
+ "coupon_saddle_1": {
+  "watertight": true,
+  "bodies": 1,
+  "size_mm": [
+   21.36,
+   17.85,
+   18.0
+  ],
+  "volume_cm3": 1.83
+ },
+ "coupon_interlock_2": {
+  "watertight": true,
+  "bodies": 1,
+  "size_mm": [
+   23.58,
+   24.0,
+   6.0
+  ],
+  "volume_cm3": 2.265
+ },
+ "coupon_saddle_2": {
+  "watertight": true,
+  "bodies": 1,
+  "size_mm": [
+   21.39,
+   17.85,
+   18.0
+  ],
+  "volume_cm3": 1.83
+ },
+ "coupon_interlock_3": {
+  "watertight": true,
+  "bodies": 1,
+  "size_mm": [
+   23.59,
+   24.0,
+   6.0
+  ],
+  "volume_cm3": 2.271
+ },
+ "coupon_saddle_3": {
+  "watertight": true,
+  "bodies": 1,
+  "size_mm": [
+   21.36,
+   17.85,
+   18.0
+  ],
+  "volume_cm3": 1.83
+ },
+ "coupon_joint_a": {
+  "watertight": true,
+  "bodies": 1,
+  "size_mm": [
+   47.2,
+   32.0,
+   2.4
+  ],
+  "volume_cm3": 1.899
+ },
+ "coupon_joint_b": {
+  "watertight": true,
+  "bodies": 1,
+  "size_mm": [
+   47.2,
+   32.0,
+   2.4
+  ],
+  "volume_cm3": 1.896
+ },
+ "coupon_joint_c": {
+  "watertight": true,
+  "bodies": 1,
+  "size_mm": [
+   47.2,
+   32.0,
+   2.4
+  ],
+  "volume_cm3": 1.894
  },
  "saddle_riser_05": {
   "watertight": true,

@@ -1,6 +1,6 @@
 // splice.scad -- rigid splint that joins two track pieces between supports.
 // Print on its side, no supports. Push the four hooks up through the tie
-// windows from below, then slide the splice toward its long hook end until the
+// windows from below, then slide the splice the way the hooks point until the
 // latch clicks behind the joint. The puzzle joints carry the pull; the splice
 // keeps the joint flat so the track bends smoothly across it.
 include <params.scad>

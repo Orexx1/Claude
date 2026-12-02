@@ -29,9 +29,16 @@ PARTS += [
     ("car_wheel", "car.scad", {"part": "wheel"}),
     ("car_axle_cap", "car.scad", {"part": "cap"}),
     ("car_keeper", "car.scad", {"part": "keeper"}),
-    ("coupon_fit", "coupon.scad", {"part": "fit"}),
-    ("coupon_interlock", "coupon.scad", {"part": "ilock"}),
+    ("test_plate_A_frame", "plates.scad", {"plate": "A"}),
+    ("test_plate_B_track", "plates.scad", {"plate": "B"}),
+    ("coupon_socket5", "coupon.scad", {"part": "socket5"}),
+    ("gauge_bore", "coupon.scad", {"part": "bore"}),
 ]
+for g in (1, 2, 3):
+    PARTS.append((f"coupon_interlock_{g}", "coupon.scad", {"part": "interlock", "grade": g}))
+    PARTS.append((f"coupon_saddle_{g}", "coupon.scad", {"part": "saddle", "grade": g}))
+for w in "abc":
+    PARTS.append((f"coupon_joint_{w}", "coupon.scad", {"part": "joint", "which": w}))
 for r in [5, 10, 15, 20, 25, 30]:
     PARTS.append((f"saddle_riser_{r:02d}", "saddle.scad", {"part": "saddle", "riser": r}))
 
@@ -87,7 +94,8 @@ def check():
         ext = [round(float(x), 2) for x in m.extents]
         out[name] = {"watertight": bool(m.is_watertight), "bodies": int(m.body_count),
                      "size_mm": ext, "volume_cm3": round(float(m.volume)/1000, 3)}
-        flag = "" if m.is_watertight and m.body_count == 1 else "   <-- CHECK"
+        one = m.body_count == 1 or name.startswith("test_plate_")     # plates hold many pieces
+        flag = "" if m.is_watertight and one else "   <-- CHECK"
         print(f"{name:28s} {ext[0]:7.1f} x {ext[1]:6.1f} x {ext[2]:5.1f} mm  {out[name]['volume_cm3']:7.2f} cm3{flag}")
     with open(os.path.join(ROOT, "stl", "parts.json"), "w") as f:
         json.dump(out, f, indent=1)

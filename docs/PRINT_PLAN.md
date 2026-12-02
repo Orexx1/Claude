@@ -1,6 +1,6 @@
 # Print plan
 
-Work through the steps in order. Steps 1 and 2 cost about three hours of
+Work through the steps in order. Steps 1 and 2 cost about five hours of
 printing and tell you whether the tolerances and the car work on your printer
 before you start the long frame prints.
 
@@ -42,29 +42,19 @@ Orientation notes:
 - The track is the same on both faces. Use the bed side as the running
   surface: it is smoother.
 
-## Step 1: calibration (about 1.5 hours)
+## Step 1: tolerance test plates (about 4 hours)
 
-Print:
+Print the two test plates and work through [TEST_PLATES.md](TEST_PLATES.md).
 
-- `coupon_fit` x 1, `rod_57` x 2
-- `coupon_interlock` x 2
-- `track_straight_80` x 2, `track_splice`, `saddle_slotted`, `track_bumper`,
-  `rod_collar`, `rod_160`
+- `test_plate_A_frame`: graded rod sockets, interlock slots and an axle hole
+  gauge, in the frame plastic.
+- `test_plate_B_track`: graded track joints and saddles, a splice, a bumper
+  and a bend-test piece, in the track plastic.
 
-Then test, and change the named value in `cad/params.scad` if a fit is wrong.
-Re-export with `python3 tools/build.py`.
-
-| Test | Good result | If too tight | If too loose |
-|---|---|---|---|
-| Press a rod sideways into each coupon socket. One dot is loose, two is the default, three is tight. | Clicks in with thumb pressure, stays put when shaken, pulls back out by hand | Use the one-dot values: `fit = 0.18`, `snap = 0.22` | Use the three-dot values: `fit = 0.08`, `snap = 0.38` |
-| Pull the rod along its length | Does not move | | Lower `neck_fit` |
-| Slide the two interlock coupons together | Firm push, holds its own weight | Raise `ilock_fit` | Raise `ilock_bump` |
-| Join two track pieces | Presses together flat, no visible gap | Raise `dt_fit` | Lower `dt_fit` |
-| Hook the splice up through the ties and slide it | Latch clicks, joint stays flat when bent | File the latch bump | |
-| Clip the saddle on `rod_160`, then press a tie into it | Both click; saddle swings freely on the rod | Lower `sad_snap` or `barb` | Raise them |
-| Bend a track piece around a 300 mm pot or bucket | No whitening or cracking | | |
-
-If the two-dot socket works, the STLs in `stl/` are right as they are.
+Each fit comes in several grades marked with dots. Pick the grade that feels
+right, put its numbers into `cad/params.scad`, and re-export with
+`python3 tools/build.py`. If the default grade works for everything, the STLs
+in `stl/` are right as they are.
 
 ## Step 2: the car (about 1 hour)
 
