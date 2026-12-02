@@ -1,0 +1,145 @@
+{
+ "bents": [
+  {
+   "x": 0.0,
+   "stack": [
+    226.27,
+    113.14
+   ],
+   "riser": 30
+  },
+  {
+   "x": 160.0,
+   "stack": [
+    160.0,
+    160.0
+   ],
+   "riser": 10
+  },
+  {
+   "x": 320.0,
+   "stack": [
+    160.0
+   ],
+   "riser": 15
+  },
+  {
+   "x": 480.0,
+   "stack": [
+    56.57
+   ],
+   "riser": 10
+  },
+  {
+   "x": 640.0,
+   "stack": [
+    80.0
+   ],
+   "riser": 15
+  },
+  {
+   "x": 800.0,
+   "stack": [
+    160.0
+   ],
+   "riser": 25
+  },
+  {
+   "x": 960.0,
+   "stack": [
+    113.14,
+    80.0
+   ],
+   "riser": 20
+  },
+  {
+   "x": 1120.0,
+   "stack": [
+    80.0,
+    56.57
+   ],
+   "riser": 20
+  },
+  {
+   "x": 1280.0,
+   "stack": [
+    56.57
+   ],
+   "riser": 15
+  },
+  {
+   "x": 1440.0,
+   "stack": [
+    80.0
+   ],
+   "riser": 5
+  },
+  {
+   "x": 1600.0,
+   "stack": [
+    160.0,
+    56.57
+   ],
+   "riser": 0
+  },
+  {
+   "x": 1680.0,
+   "stack": [
+    226.27,
+    56.57
+   ],
+   "riser": 0
+  }
+ ],
+ "track_pieces_ties": [
+  16,
+  20,
+  20,
+  16,
+  18,
+  18,
+  19,
+  17,
+  15,
+  20,
+  16
+ ],
+ "bom": {
+  "rod_57": 10,
+  "rod_80": 10,
+  "rod_113": 4,
+  "rod_160": 62,
+  "rod_226": 11,
+  "connector_c2L": 20,
+  "connector_c3": 2,
+  "connector_c3T": 9,
+  "connector_c5": 1,
+  "connector_i5": 52,
+  "connector_i7": 4,
+  "track_straight_200": 3,
+  "track_straight_190": 1,
+  "track_straight_180": 2,
+  "track_straight_170": 1,
+  "track_straight_160": 3,
+  "track_straight_150": 1,
+  "track_splice": 10,
+  "saddle_riser_05": 1,
+  "saddle_riser_10": 2,
+  "saddle_riser_15": 3,
+  "saddle_riser_20": 2,
+  "saddle_riser_25": 1,
+  "saddle_riser_30": 1,
+  "saddle_slotted": 2,
+  "track_bumper": 2,
+  "rod_collar": 24,
+  "car_chassis": 1,
+  "car_wheel": 4,
+  "car_axle_cap": 4,
+  "car_keeper": 1
+ },
+ "volume_cm3": {
+  "frame": 625.3,
+  "track": 180.6,
+  "car": 11.1
+ }
+}

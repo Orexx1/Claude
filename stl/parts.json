@@ -1,0 +1,492 @@
+{
+ "rod_57": {
+  "watertight": true,
+  "bodies": 1,
+  "size_mm": [
+   34.57,
+   6.0,
+   6.0
+  ],
+  "volume_cm3": 0.948
+ },
+ "rod_80": {
+  "watertight": true,
+  "bodies": 1,
+  "size_mm": [
+   58.0,
+   6.0,
+   6.0
+  ],
+  "volume_cm3": 1.647
+ },
+ "rod_113": {
+  "watertight": true,
+  "bodies": 1,
+  "size_mm": [
+   91.14,
+   6.0,
+   6.0
+  ],
+  "volume_cm3": 2.636
+ },
+ "rod_160": {
+  "watertight": true,
+  "bodies": 1,
+  "size_mm": [
+   138.0,
+   6.0,
+   6.0
+  ],
+  "volume_cm3": 4.033
+ },
+ "rod_226": {
+  "watertight": true,
+  "bodies": 1,
+  "size_mm": [
+   204.27,
+   6.0,
+   6.0
+  ],
+  "volume_cm3": 6.009
+ },
+ "connector_c1": {
+  "watertight": true,
+  "bodies": 1,
+  "size_mm": [
+   33.5,
+   24.0,
+   6.0
+  ],
+  "volume_cm3": 2.673
+ },
+ "connector_c2": {
+  "watertight": true,
+  "bodies": 1,
+  "size_mm": [
+   43.0,
+   24.0,
+   6.0
+  ],
+  "volume_cm3": 2.853
+ },
+ "connector_c2L": {
+  "watertight": true,
+  "bodies": 1,
+  "size_mm": [
+   33.5,
+   33.5,
+   6.0
+  ],
+  "volume_cm3": 2.853
+ },
+ "connector_c3": {
+  "watertight": true,
+  "bodies": 1,
+  "size_mm": [
+   33.5,
+   33.5,
+   6.0
+  ],
+  "volume_cm3": 3.033
+ },
+ "connector_c3T": {
+  "watertight": true,
+  "bodies": 1,
+  "size_mm": [
+   43.0,
+   33.5,
+   6.0
+  ],
+  "volume_cm3": 3.033
+ },
+ "connector_c4": {
+  "watertight": true,
+  "bodies": 1,
+  "size_mm": [
+   39.64,
+   33.5,
+   6.0
+  ],
+  "volume_cm3": 3.213
+ },
+ "connector_c5": {
+  "watertight": true,
+  "bodies": 1,
+  "size_mm": [
+   43.0,
+   33.5,
+   6.0
+  ],
+  "volume_cm3": 3.394
+ },
+ "connector_c8": {
+  "watertight": true,
+  "bodies": 1,
+  "size_mm": [
+   43.0,
+   43.0,
+   6.0
+  ],
+  "volume_cm3": 3.934
+ },
+ "connector_i5": {
+  "watertight": true,
+  "bodies": 1,
+  "size_mm": [
+   33.08,
+   43.0,
+   6.0
+  ],
+  "volume_cm3": 3.168
+ },
+ "connector_i7": {
+  "watertight": true,
+  "bodies": 1,
+  "size_mm": [
+   39.64,
+   43.0,
+   6.0
+  ],
+  "volume_cm3": 3.529
+ },
+ "track_straight_60": {
+  "watertight": true,
+  "bodies": 1,
+  "size_mm": [
+   67.2,
+   32.0,
+   2.4
+  ],
+  "volume_cm3": 2.873
+ },
+ "track_straight_70": {
+  "watertight": true,
+  "bodies": 1,
+  "size_mm": [
+   77.2,
+   32.0,
+   2.4
+  ],
+  "volume_cm3": 3.353
+ },
+ "track_straight_80": {
+  "watertight": true,
+  "bodies": 1,
+  "size_mm": [
+   87.2,
+   32.0,
+   2.4
+  ],
+  "volume_cm3": 3.833
+ },
+ "track_straight_90": {
+  "watertight": true,
+  "bodies": 1,
+  "size_mm": [
+   97.2,
+   32.0,
+   2.4
+  ],
+  "volume_cm3": 4.313
+ },
+ "track_straight_100": {
+  "watertight": true,
+  "bodies": 1,
+  "size_mm": [
+   107.2,
+   32.0,
+   2.4
+  ],
+  "volume_cm3": 4.793
+ },
+ "track_straight_110": {
+  "watertight": true,
+  "bodies": 1,
+  "size_mm": [
+   117.2,
+   32.0,
+   2.4
+  ],
+  "volume_cm3": 5.273
+ },
+ "track_straight_120": {
+  "watertight": true,
+  "bodies": 1,
+  "size_mm": [
+   127.2,
+   32.0,
+   2.4
+  ],
+  "volume_cm3": 5.753
+ },
+ "track_straight_130": {
+  "watertight": true,
+  "bodies": 1,
+  "size_mm": [
+   137.2,
+   32.0,
+   2.4
+  ],
+  "volume_cm3": 6.233
+ },
+ "track_straight_140": {
+  "watertight": true,
+  "bodies": 1,
+  "size_mm": [
+   147.2,
+   32.0,
+   2.4
+  ],
+  "volume_cm3": 6.713
+ },
+ "track_straight_150": {
+  "watertight": true,
+  "bodies": 1,
+  "size_mm": [
+   157.2,
+   32.0,
+   2.4
+  ],
+  "volume_cm3": 7.193
+ },
+ "track_straight_160": {
+  "watertight": true,
+  "bodies": 1,
+  "size_mm": [
+   167.2,
+   32.0,
+   2.4
+  ],
+  "volume_cm3": 7.673
+ },
+ "track_straight_170": {
+  "watertight": true,
+  "bodies": 1,
+  "size_mm": [
+   177.2,
+   32.0,
+   2.4
+  ],
+  "volume_cm3": 8.153
+ },
+ "track_straight_180": {
+  "watertight": true,
+  "bodies": 1,
+  "size_mm": [
+   187.2,
+   32.0,
+   2.4
+  ],
+  "volume_cm3": 8.633
+ },
+ "track_straight_190": {
+  "watertight": true,
+  "bodies": 1,
+  "size_mm": [
+   197.2,
+   32.0,
+   2.4
+  ],
+  "volume_cm3": 9.113
+ },
+ "track_straight_200": {
+  "watertight": true,
+  "bodies": 1,
+  "size_mm": [
+   207.2,
+   32.0,
+   2.4
+  ],
+  "volume_cm3": 9.593
+ },
+ "track_curve_r160_45_left": {
+  "watertight": true,
+  "bodies": 1,
+  "size_mm": [
+   74.18,
+   128.97,
+   2.4
+  ],
+  "volume_cm3": 6.108
+ },
+ "track_curve_r160_45_right": {
+  "watertight": true,
+  "bodies": 1,
+  "size_mm": [
+   75.1,
+   128.05,
+   2.4
+  ],
+  "volume_cm3": 6.108
+ },
+ "saddle_slotted": {
+  "watertight": true,
+  "bodies": 1,
+  "size_mm": [
+   21.39,
+   17.85,
+   18.0
+  ],
+  "volume_cm3": 1.846
+ },
+ "saddle_fixed": {
+  "watertight": true,
+  "bodies": 1,
+  "size_mm": [
+   10.39,
+   17.11,
+   18.0
+  ],
+  "volume_cm3": 1.175
+ },
+ "track_bumper": {
+  "watertight": true,
+  "bodies": 1,
+  "size_mm": [
+   23.0,
+   22.89,
+   18.0
+  ],
+  "volume_cm3": 2.998
+ },
+ "rod_collar": {
+  "watertight": true,
+  "bodies": 1,
+  "size_mm": [
+   10.39,
+   9.73,
+   4.0
+  ],
+  "volume_cm3": 0.155
+ },
+ "track_splice": {
+  "watertight": true,
+  "bodies": 1,
+  "size_mm": [
+   45.1,
+   7.45,
+   18.0
+  ],
+  "volume_cm3": 3.563
+ },
+ "car_chassis": {
+  "watertight": true,
+  "bodies": 1,
+  "size_mm": [
+   46.0,
+   21.0,
+   11.2
+  ],
+  "volume_cm3": 6.096
+ },
+ "car_wheel": {
+  "watertight": true,
+  "bodies": 1,
+  "size_mm": [
+   16.4,
+   16.4,
+   7.2
+  ],
+  "volume_cm3": 0.864
+ },
+ "car_axle_cap": {
+  "watertight": true,
+  "bodies": 1,
+  "size_mm": [
+   5.5,
+   5.5,
+   3.2
+  ],
+  "volume_cm3": 0.069
+ },
+ "car_keeper": {
+  "watertight": true,
+  "bodies": 1,
+  "size_mm": [
+   37.6,
+   17.9,
+   10.6
+  ],
+  "volume_cm3": 1.248
+ },
+ "coupon_fit": {
+  "watertight": true,
+  "bodies": 1,
+  "size_mm": [
+   35.96,
+   41.25,
+   6.0
+  ],
+  "volume_cm3": 3.025
+ },
+ "coupon_interlock": {
+  "watertight": true,
+  "bodies": 1,
+  "size_mm": [
+   33.08,
+   24.0,
+   6.0
+  ],
+  "volume_cm3": 2.447
+ },
+ "saddle_riser_05": {
+  "watertight": true,
+  "bodies": 1,
+  "size_mm": [
+   21.39,
+   22.85,
+   18.0
+  ],
+  "volume_cm3": 2.44
+ },
+ "saddle_riser_10": {
+  "watertight": true,
+  "bodies": 1,
+  "size_mm": [
+   21.39,
+   27.85,
+   18.0
+  ],
+  "volume_cm3": 3.034
+ },
+ "saddle_riser_15": {
+  "watertight": true,
+  "bodies": 1,
+  "size_mm": [
+   21.39,
+   32.85,
+   18.0
+  ],
+  "volume_cm3": 3.628
+ },
+ "saddle_riser_20": {
+  "watertight": true,
+  "bodies": 1,
+  "size_mm": [
+   21.39,
+   37.85,
+   18.0
+  ],
+  "volume_cm3": 4.222
+ },
+ "saddle_riser_25": {
+  "watertight": true,
+  "bodies": 1,
+  "size_mm": [
+   21.39,
+   42.85,
+   18.0
+  ],
+  "volume_cm3": 4.816
+ },
+ "saddle_riser_30": {
+  "watertight": true,
+  "bodies": 1,
+  "size_mm": [
+   21.39,
+   47.85,
+   18.0
+  ],
+  "volume_cm3": 5.41
+ }
+}
