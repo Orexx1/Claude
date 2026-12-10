@@ -8,14 +8,20 @@ use <track.scad>
 use <saddle.scad>
 
 // ---- rod sockets: 5 grades ------------------------------------------------
-sock_fit  = [0.20, 0.16, 0.12, 0.08, 0.04];   // grade 3 = the default
-sock_snap = [0.18, 0.24, 0.30, 0.36, 0.42];
+// [finger tip radius, side fit, lip reach, lip clearance]. Grades 1-2 have the
+// short fingers, 3-5 the long ones; within each group more dots = tighter.
+// Grade 4 is the default; grade 5 squeezes the rod from the sides and on top.
+sock_grades = [[21.5,  0.06, 0.35,  0.06],
+               [21.5,  0.02, 0.40,  0.02],
+               [25.0,  0.06, 0.35,  0.06],
+               [25.0,  0.02, 0.40,  0.02],
+               [25.0, -0.04, 0.45, -0.02]];
 
 module coupon_socket5() {
     difference() {
-        connector([0, 72, 144, 216, 288], fit = sock_fit, snap = sock_snap);
+        connector([0, 72, 144, 216, 288], socks = sock_grades);
         for (i = [0 : 4]) rotate(i*72) for (k = [0 : i])
-            translate([7.4, (k - i/2)*2.1, conn_t - 0.6]) cylinder(d = 1.4, h = 1, $fn = 16);
+            translate([7.6, (k - i/2)*2.0, conn_t - 0.6]) cylinder(d = 1.3, h = 1, $fn = 16);
     }
 }
 

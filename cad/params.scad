@@ -5,7 +5,9 @@
 $fn = 64;
 
 // ---------------------------------------------------------------- rods
-rod_af      = 6.0;   // rod is an octagon: across-flats size
+rod_af      = 6.0;   // rod is a 6 x 6 square bar with a V notch along each corner
+rod_shelf   = 2.1;   // half-height where each notch starts: the ledges the socket lips sit on
+lip_angle   = 30;    // slope of those ledges (lower = holds harder, harder to pull out)
 neck_af     = 4.0;   // across-flats of the locking groove near each end
 head_len    = 3.0;   // length of the full-size head at each tip
 neck_len    = 2.4;   // length of the groove
@@ -21,14 +23,17 @@ function rod_len(c) = c - 2*seat;              // 34.57, 58, 91.14, 138, 204.27
 
 // ---------------------------------------------------------------- connectors
 conn_t     = 6.0;    // plate thickness (= rod_af, so rods sit flush)
-fit        = 0.12;   // TUNE clearance per side, rod in socket
-neck_fit   = 0.15;   // TUNE clearance per side at the locking ridge
-snap       = 0.30;   // TUNE interference per side at the snap lips
+fit        = 0.02;   // TUNE side clearance, rod between the fingers (negative = fingers squeeze)
+snap       = 0.40;   // TUNE how far the lips reach over the rod's ledges
+lip_z      = 0.02;   // TUNE clearance between lip and ledge (negative = lips press down)
+head_fit   = 0.08;   // clearance per side around the rod head (rigid, so never negative)
+neck_fit   = 0.12;   // clearance per side at the locking ridge
 finger_t   = 1.5;    // socket finger thickness
-finger_tip = 21.5;   // hub centre -> finger tip
-ridge_len  = 2.0;
+finger_tip = 25.0;   // TUNE hub centre -> finger tip (longer = steadier rod)
+lip_start  = 1.1;    // lips begin this far along the shaft, where the fingers can flex
+ridge_len  = 2.15;
 hub_r      = 12.0;
-hole_d     = 6.8;    // centre hole: a rod passes through and can spin
+hole_d     = 7.7;    // centre hole: a rod passes through and can spin
 ilock_fit  = 0.10;   // TUNE clearance per side in the interlock slot
 ilock_bump = 0.25;   // grip bump height in the interlock slot
 
@@ -47,7 +52,7 @@ dt_fit    = 0.15;    // TUNE clearance around the knob
 sad_w     = 18;      // width across the track (fits between the rails)
 sad_wall  = 1.8;
 sad_snap  = 0.35;    // TUNE interference per side, saddle onto rod
-standoff  = 9.2;     // rod centre -> underside of track (riser = 0)
+standoff  = 9.6;     // rod centre -> underside of track (riser = 0)
 fork_free = 4.0;     // free arm length below the tie
 arm_t     = 1.2;
 post_w    = 1.6;
@@ -79,5 +84,20 @@ keeper_grab   = 1.3;   // how far the keeper hook reaches under the rail
 module oct2d(af) { rotate(22.5) circle(d = af / cos(22.5), $fn = 8); }
 // octagonal prism along +X starting at x = 0
 module oct_prism(af, len) { rotate([0, 90, 0]) linear_extrude(len) oct2d(af); }
+
+// Rod cross-section. Each corner of the square is cut by a V notch whose two
+// faces slope at lip_angle; they are the ledges the socket lips rest on. The
+// shape is the same after a quarter turn, so a rod fits connectors lying in
+// either plane. Flats 4.2 mm wide sit on the bed.
+rod_cd = 2*sqrt(pow(rod_af/2, 2) + pow(rod_shelf, 2));   // diameter the rod sweeps when spun
+function rod_notch_v() = let(h = rod_af/2, t = (h - rod_shelf)/(cos(lip_angle) + sin(lip_angle)))
+    h - t*cos(lip_angle);                                 // inner vertex of the notch (on the diagonal)
+module rod_sec_2d(shrink = 0) {
+    h = rod_af/2; v = rod_notch_v(); z = rod_shelf;
+    offset(delta = -shrink) polygon([
+        [ h,  z], [ v,  v], [ z,  h], [-z,  h], [-v,  v], [-h,  z],
+        [-h, -z], [-v, -v], [-z, -h], [ z, -h], [ v, -v], [ h, -z]]);
+}
+module rod_prism(len, shrink = 0) { rotate([0, 90, 0]) linear_extrude(len) rod_sec_2d(shrink); }
 // take a 2D shape drawn as (y, z) and extrude it along +X
 module extrude_x(len) { rotate([90, 0, 90]) linear_extrude(len) children(); }

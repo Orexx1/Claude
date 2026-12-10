@@ -33,9 +33,9 @@ K'Nex pieces.
 | | Starter: Half-Pipe Shuttle | Full: Camelback Run |
 |---|---|---|
 | Ride | Drop, valley, and a climb the car swings back from | Drop, valley, hill, valley, run-out |
-| Size | 0.92 m long, 0.20 m wide, 0.42 m tall | 1.72 m long, 0.20 m wide, 0.42 m tall |
+| Size | 0.93 m long, 0.21 m wide, 0.42 m tall | 1.73 m long, 0.21 m wide, 0.43 m tall |
 | Track | 1.11 m | 1.95 m |
-| Plastic | about 680 g | about 1.0 kg |
+| Plastic | about 740 g | about 1.1 kg |
 | Sheet | [layout/out/shuttle](layout/out/shuttle/README.md) | [layout/out/camelback](layout/out/camelback/README.md) |
 
 Build the Starter first. It has no hill to stall on, so it works whatever your
@@ -46,13 +46,13 @@ before you commit plastic to the Camelback.
 
 ![All parts](docs/parts_overview.png)
 
-- **Rods** are octagonal, 6 mm across the flats, so they print lying flat with
-  no supports. Each end has a head and a groove.
+- **Rods** are 6 mm square bars with a small V notch along each corner, so
+  they print lying flat with no supports. Each end has a head and a groove.
 - **Connectors** are 6 mm plates with sockets every 45 degrees. A rod presses
-  in sideways: a ridge drops into the groove so it cannot pull out, and lips at
-  the finger tips snap over the shaft. `c1` to `c8` are flat connectors; `i5`
-  and `i7` have a slot so two of them slide together at right angles into a 3D
-  joint.
+  in sideways: a ridge drops into the groove so it cannot pull out, and lips
+  along the fingers hook over the ledges the corner notches make. `c1` to `c8`
+  are flat connectors; `i5` and `i7` have a slot so two of them slide together
+  at right angles into a 3D joint.
 - **Grid.** Hub-to-hub distances are 56.57, 80, 113.14, 160 and 226.27 mm. Each
   is the diagonal of a square two sizes down, so 45-degree braces always fit.
 - **Track** is a flat ladder, 32 mm wide and 2.4 mm thick. Straight pieces bend

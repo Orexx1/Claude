@@ -3,41 +3,49 @@
 // A socket holds a rod end three ways:
 //   * the head sits in a pocket against the hub,
 //   * a rigid ridge sits in the rod's groove (stops it pulling out),
-//   * the finger tips carry 45-degree lips that the rod snaps past sideways.
+//   * lips along both faces of each finger hook over the ledges on the rod's
+//     corners. The ledges are nearly flat, so a sideways load on the rod
+//     presses on the lips instead of wedging the fingers apart.
 // Rods go in sideways (pressed into the face of the connector), not end-on.
 include <params.scad>
 
 x_pocket = seat - 0.1;
-x_ridge  = seat + head_len + 0.2;
+x_ridge  = seat + head_len + (neck_len - ridge_len)/2;
 x_cradle = x_ridge + ridge_len;
+x_lip    = seat + head_len + neck_len + lip_start;
 
-module finger_blank_2d(fit = fit) {
-    hw = rod_af/2 + fit + finger_t;
+// One socket's tunable numbers: [finger tip radius, side fit, lip reach, lip clearance]
+function sock_default() = [finger_tip, fit, snap, lip_z];
+
+module finger_blank_2d(s = sock_default()) {
+    hw = rod_af/2 + head_fit + finger_t;
     offset(r = 0.8) offset(delta = -0.8)
-        translate([0, -hw]) square([finger_tip, 2*hw]);
+        translate([0, -hw]) square([s[0], 2*hw]);
 }
 
-module socket_cut_2d(fit = fit, snap = snap) {
-    hw = rod_af/2 + fit;
-    translate([x_pocket, -hw]) square([x_ridge - x_pocket, 2*hw]);
+module socket_cut_2d(s = sock_default()) {
+    hh = rod_af/2 + head_fit;
+    hw = rod_af/2 + s[1];
+    translate([x_pocket, -hh]) square([x_ridge - x_pocket, 2*hh]);
     translate([x_ridge - 0.01, -(neck_af/2 + neck_fit)])
         square([ridge_len + 0.02, neck_af + 2*neck_fit]);
-    translate([x_cradle, -(rod_af/2 - snap)])
-        square([finger_tip - x_cradle + 2, 2*(rod_af/2 - snap)]);
+    translate([x_cradle - 0.01, -hw]) square([x_lip - x_cradle + 0.02, 2*hw]);
+    translate([x_lip - 0.01, -(hw - s[2])]) square([s[0] - x_lip + 2, 2*(hw - s[2])]);
 }
 
-// the snap cradle: octagonal seat plus 45-degree lead-ins on both faces
-module cradle_cut(fit = fit, snap = snap) {
-    hw = rod_af/2 + fit;          // seat half width
-    hl = rod_af/2 - snap;         // lip half gap
-    zc = conn_t/2 - (hw - hl);    // where the lead-in chamfer starts
-    translate([x_cradle, 0, 0]) extrude_x(finger_tip - x_cradle + 2) {
-        oct2d(2*hw);
-        for (m = [0, 1]) mirror([0, m])
-            polygon([[-hl, zc], [hl, zc],
-                     [hl + (conn_t/2 + 0.2 - zc), conn_t/2 + 0.2],
-                     [-hl - (conn_t/2 + 0.2 - zc), conn_t/2 + 0.2]]);
-    }
+// the lip zone: straight walls beside the rod, a sloped lip over each ledge,
+// and a 45-degree lead-in on both faces so the rod can be pressed past
+module lip_cut(s = sock_default()) {
+    hw = rod_af/2 + s[1];
+    e  = s[2];
+    z0 = rod_shelf + s[3];                 // lip underside at the wall
+    zu = z0 + e*tan(lip_angle);            // lip underside at its tip
+    zc = conn_t/2 - e - 0.1;               // lead-in chamfer starts here
+    zt = conn_t/2 + 0.2;
+    translate([x_lip - 0.01, 0, 0]) extrude_x(s[0] - x_lip + 2)
+        for (my = [0, 1], mz = [0, 1]) mirror([my, 0]) mirror([0, mz])
+            polygon([[-0.01, -0.01], [hw, -0.01], [hw, z0], [hw - e, zu], [hw - e, zc],
+                     [hw - e + (zt - zc), zt], [-0.01, zt]]);
 }
 
 module ilock_slot_2d(fit = ilock_fit, bump = ilock_bump) {
@@ -52,23 +60,23 @@ module ilock_slot_2d(fit = ilock_fit, bump = ilock_bump) {
 // hole   : centre hole for a rod to pass through
 // slot   : interlock slot along +X (two slotted connectors slide together at
 //          90 degrees to make a 3D joint). A slotted connector has no hole.
-// fit / snap may be single numbers or one value per socket (test coupon).
+// socks  : leave unset for the standard socket, or give one [tip, fit, snap,
+//          lip_z] list per socket (used by the test coupon).
 module connector(angles = [0, 45, 90, 135, 180, 225, 270, 315],
-                 hole = true, slot = false, fit = fit, snap = snap) {
-    function f(i) = is_list(fit) ? fit[i] : fit;
-    function s(i) = is_list(snap) ? snap[i] : snap;
+                 hole = true, slot = false, socks = undef) {
+    function sk(i) = is_undef(socks) ? sock_default() : socks[i];
     n = len(angles);
     translate([0, 0, conn_t/2]) difference() {
         linear_extrude(conn_t, center = true) difference() {
             union() {
                 circle(r = hub_r);
-                for (i = [0 : n - 1]) rotate(angles[i]) finger_blank_2d(f(i));
+                for (i = [0 : n - 1]) rotate(angles[i]) finger_blank_2d(sk(i));
             }
-            for (i = [0 : n - 1]) rotate(angles[i]) socket_cut_2d(f(i), s(i));
+            for (i = [0 : n - 1]) rotate(angles[i]) socket_cut_2d(sk(i));
             if (hole && !slot) circle(d = hole_d);
             if (slot) ilock_slot_2d();
         }
-        for (i = [0 : n - 1]) rotate(angles[i]) cradle_cut(f(i), s(i));
+        for (i = [0 : n - 1]) rotate(angles[i]) lip_cut(sk(i));
     }
 }
 

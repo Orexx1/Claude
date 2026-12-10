@@ -31,6 +31,7 @@ PARTS += [
     ("car_keeper", "car.scad", {"part": "keeper"}),
     ("test_plate_A_frame", "plates.scad", {"plate": "A"}),
     ("test_plate_B_track", "plates.scad", {"plate": "B"}),
+    ("test_plate_C_socket", "plates.scad", {"plate": "C"}),
     ("coupon_socket5", "coupon.scad", {"part": "socket5"}),
     ("gauge_bore", "coupon.scad", {"part": "bore"}),
 ]

@@ -13,7 +13,7 @@ You describe the ride as a side profile (straight lines and arcs). The script
 
 Usage:  python3 layout/coaster_layout.py [shuttle|camelback|all] [--no-render] [--no-verify]
 All lengths are millimetres. z = 0 is the centre of the foot connectors; the
-table top is 21.5 mm below that.
+table top is 25 mm below that.
 """
 import itertools, json, math, os, shutil, subprocess, sys
 from collections import Counter, defaultdict
@@ -25,11 +25,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # ---- system dimensions (keep in step with cad/params.scad) ----------------
 SEAT = 11.0
 CC = [56.57, 80.0, 113.14, 160.0, 226.27]
-FINGER_TIP = 21.5
+FINGER_TIP = 25.0
 TRACK_T = 2.4
 TRACK_W = 32.0
 TIE_PITCH = 10.0
-STANDOFF = 9.2
+STANDOFF = 9.6
 SLOT_PLAY = 5.5
 RISERS = [0, 5, 10, 15, 20, 25, 30]
 BENT_W = 160.0            # leg spacing across the track
@@ -200,6 +200,7 @@ class Frame:
     def __init__(self):
         self.members = []                 # (p, q, cc, kind)
         self.nodes = defaultdict(list)    # key -> [(unit dir, cc)]
+        self.pos = {}                     # key -> exact position (keys are rounded)
 
     def add(self, p, q, kind):
         p, q = np.array(p, float), np.array(q, float)
@@ -211,6 +212,8 @@ class Frame:
         self.members.append((p, q, size, kind))
         self.nodes[key(p)].append((d, size))
         self.nodes[key(q)].append((-d, size))
+        self.pos.setdefault(key(p), p)
+        self.pos.setdefault(key(q), q)
 
 
 def build_frame(xs, bents):
@@ -278,7 +281,7 @@ def assign_connectors(frame):
     (type, position, 3x3 matrix whose columns are the connector's local axes)."""
     out = []
     for k, ends in frame.nodes.items():
-        pos = np.array(k)
+        pos = frame.pos[k]
         up = any(d[2] > 0.99 for d, _ in ends)
         down = any(d[2] < -0.99 for d, _ in ends)
         yz = [d for d, _ in ends if abs(d[0]) < 0.01 and abs(d[2]) < 0.99]

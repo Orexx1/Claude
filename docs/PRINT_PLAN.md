@@ -8,7 +8,7 @@ before you start the long frame prints.
 
 | Item | Use | Amount (Starter) |
 |---|---|---|
-| PLA or PETG | Rods, connectors, car chassis, wheels | about 550 g |
+| PLA or PETG | Rods, connectors, car chassis, wheels | about 610 g |
 | PETG | Track, splices, saddles, bumpers, collars, keeper | about 130 g |
 | 2 mm steel or brass rod | Two axles, 41 mm long each | 82 mm |
 | Two M8 nuts, or similar | Ballast in the car tub | optional |
@@ -48,6 +48,8 @@ Print the two test plates and work through [TEST_PLATES.md](TEST_PLATES.md).
 
 - `test_plate_A_frame`: graded rod sockets, interlock slots and an axle hole
   gauge, in the frame plastic.
+- `test_plate_C_socket`: the rod sockets on their own, for re-testing after a
+  change to the joint without reprinting the rest of plate A.
 - `test_plate_B_track`: graded track joints and saddles, a splice, a bumper
   and a bend-test piece, in the track plastic.
 
@@ -82,8 +84,8 @@ plates for a 220 x 220 mm bed:
 
 | Plate | Contents | Plates needed | Rough time each |
 |---|---|---|---|
-| Connectors | 16 per plate | 4 | 3.5 h |
-| `rod_160` | 14 per plate, side by side | 3 | 4 h |
+| Connectors | 12 per plate | 5 | 3 h |
+| `rod_160` | 14 per plate, side by side | 3 | 4.5 h |
 | Other rods | 8 x `rod_226`, 8 x `rod_113`, 4 x `rod_80`, 2 x `rod_57` | 2 | 3 h |
 | Track | 3 pieces per plate | 2 | 2 h |
 | Small parts | Saddles, splices, bumpers, collars | 1 | 3.5 h |
@@ -93,7 +95,7 @@ moderate speed. A fast printer takes less than half. Trust your slicer over
 this table. `rod_226` is 204 mm long: if your bed's usable width is under
 210 mm, turn it diagonally.
 
-Total for the Starter: about 540 cm3 of plastic and roughly 38 hours at that
+Total for the Starter: about 590 cm3 of plastic and roughly 41 hours at that
 rate.
 
 ### Assembly
@@ -149,8 +151,8 @@ Things to look for:
 ## Step 4: the Camelback
 
 Sheet: [layout/out/camelback/README.md](../layout/out/camelback/README.md). It
-reuses the Starter's parts; the sheet lists the extra ones (about 295 cm3,
-20 hours at the same rate).
+reuses the Starter's parts; the sheet lists the extra ones (about 320 cm3,
+22 hours at the same rate).
 
 The model has the car clearing the 225 mm hill for friction up to 0.10. At
 0.03 it is close to weightless on the way over, which is what the keeper is

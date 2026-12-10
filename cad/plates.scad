@@ -11,11 +11,11 @@ use <splice.scad>
 use <coupon.scad>
 
 module plate_A() {
-    translate([22, 22]) coupon_socket5();
-    for (g = [1 : 3], j = [0, 1]) translate([60 + (g - 1)*27, 13 + j*27]) rotate(90) coupon_interlock(g);
-    for (i = [0 : 2]) translate([0, 52 + i*10, 0]) rod(rod_len(cc[0]));
-    translate([42, 60]) gauge_bore();
-    translate([0, 84, 0]) rod(rod_len(cc[3]));
+    translate([26, 26]) coupon_socket5();
+    for (g = [1 : 3], j = [0, 1]) translate([68 + (g - 1)*27, 13 + j*27]) rotate(90) coupon_interlock(g);
+    for (i = [0 : 2]) translate([0, 60 + i*10, 0]) rod(rod_len(cc[0]));
+    translate([44, 62]) gauge_bore();
+    translate([0, 92, 0]) rod(rod_len(cc[3]));
 }
 
 module plate_B() {
@@ -29,5 +29,12 @@ module plate_B() {
     for (i = [0, 1]) translate([8 + i*14, 100]) collar();
 }
 
+// C : socket re-test -- just the five-socket coupon and rods (frame plastic)
+module plate_C() {
+    translate([26, 26]) coupon_socket5();
+    for (i = [0 : 2]) translate([58, 6 + i*10, 0]) rod(rod_len(cc[0]));
+    translate([0, 60, 0]) rod(rod_len(cc[3]));
+}
+
 plate = "A";
-if (plate == "A") plate_A(); else plate_B();
+if (plate == "A") plate_A(); else if (plate == "B") plate_B(); else plate_C();

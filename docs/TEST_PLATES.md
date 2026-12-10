@@ -10,37 +10,69 @@ Print with the settings you will use for the real parts (0.4 mm nozzle, 0.2 mm
 layers, 3 walls, no supports, elephant-foot compensation 0.1 to 0.15 mm). A fit
 tuned at one set of settings does not carry over to another.
 
+## Plate C: rod socket re-test
+
+`stl/test_plate_C_socket.stl`, 138 x 62 mm, about 11 cm3, under an hour. Print
+in the frame plastic. **If you already printed plate A before the joint was
+reworked, this is the only plate you need to print again.**
+
+![Plate C](test_plate_C.png)
+
+The first version of the socket held the rod only near the finger tips, on
+45-degree faces, and rods wobbled even on the tight grades. The joint was
+changed in two ways:
+
+- The rod is now a square bar with a V notch along each corner. The notches
+  make near-flat ledges, and the socket lips hook over them. A sideways load
+  presses on the lips instead of wedging the fingers apart.
+- The fingers can be longer, so the rod is held over more of its length.
+
+Old rods and old connectors do not mix with the new ones.
+
+| Dots | Fingers | `finger_tip` | `fit` | `snap` | `lip_z` |
+|---|---|---|---|---|---|
+| 1 | short | 21.5 | 0.06 | 0.35 | 0.06 |
+| 2 | short | 21.5 | 0.02 | 0.40 | 0.02 |
+| 3 | long | 25 | 0.06 | 0.35 | 0.06 |
+| 4 (current default) | long | 25 | 0.02 | 0.40 | 0.02 |
+| 5 | long, squeezing the rod | 25 | -0.04 | 0.45 | -0.02 |
+
+How to test:
+
+1. Lay a rod end over a socket with one of its flat faces down, and press it
+   into the face of the coupon until it clicks. It should take firm thumb
+   pressure.
+2. Use the long rod for the wobble test, because its length shows up any
+   play. Hold the coupon flat and move the far end of the rod up and down,
+   then side to side, then try to slide it in and out.
+3. Compare grade 2 with grade 4. They have the same fit and differ only in
+   finger length, so this shows whether the longer fingers are worth the
+   larger connector.
+4. Take the rod out by pulling it straight out of the face, close to the
+   fingers. It is meant to be harder to remove than the first version. Do not
+   lever it out from the far end.
+
+Things worth reporting: which grade is the first with no wobble you care
+about, whether any grade is too hard to get in or out, and whether a finger
+cracks or turns white at its root.
+
 ## Plate A: frame fits
 
-`stl/test_plate_A_frame.stl`, 138 x 87 mm, about 27 cm3. Print in the plastic
+`stl/test_plate_A_frame.stl`, 138 x 94 mm, about 28 cm3. Print in the plastic
 you will use for rods and connectors.
 
 ![Plate A](test_plate_A.png)
 
 | Piece | Count | Tests |
 |---|---|---|
-| Five-socket coupon, 1 to 5 dots behind each socket | 1 | Rod snap |
+| Five-socket coupon, 1 to 5 dots behind each socket | 1 | Rod snap (same coupon as plate C) |
 | Short rods | 3 | Go in the coupon |
 | Slotted discs, 1 to 3 dots | 2 of each | Interlock slide fit |
 | Hole gauge | 1 | Holes for the 2 mm axle |
-| Long rod | 1 | Needed for the saddles on plate B |
+| Long rod | 1 | Wobble test, and the saddles on plate B |
 
-**Rod sockets.** Press a short rod sideways into each socket, into the face of
-the coupon, not end-on. The right grade clicks in under firm thumb pressure,
-stays in when you shake the coupon, does not slide along its length, and comes
-back out by hand. If two grades both work, take the tighter one: fits loosen
-with use.
-
-| Dots | `fit` | `snap` |
-|---|---|---|
-| 1 | 0.20 | 0.18 |
-| 2 | 0.16 | 0.24 |
-| 3 (current default) | 0.12 | 0.30 |
-| 4 | 0.08 | 0.36 |
-| 5 | 0.04 | 0.42 |
-
-Also push a rod through the coupon's centre hole. It should pass and spin
-freely.
+**Rod sockets.** See plate C above. Also push a rod through the coupon's
+centre hole: it should pass and spin freely.
 
 **Interlock.** Take the two discs with the same number of dots, turn one a
 quarter turn so the slots face each other, and slide them together until the
@@ -96,7 +128,10 @@ through, or the latch does not click.
 
 **Saddles.** Two separate things to check on each:
 
-1. Clip it on the long rod from plate A. It should snap on, swing freely
+1. Clip it on the long rod from plate A or C. The rod got slightly fatter
+   across its corners when the joint was reworked, so saddles and collars
+   printed before that change are a little too small: reprint plate B's
+   saddles and collars with the current files. It should snap on, swing freely
    around the rod, and not fall off.
 2. Press a track tie down into the fork. It should click under both barbs and
    lift out again with a firm pull.
@@ -121,7 +156,8 @@ layouts stay gentler than that.
 
 | Fit | Grade that worked | Notes |
 |---|---|---|
-| Rod socket (1 to 5) | | |
+| Rod socket (1 to 5): first grade with no wobble | | |
+| Rod socket: short fingers (2) versus long (4) | | |
 | Interlock (1 to 3) | | |
 | Track joint (1 to 3) | | |
 | Saddle clip on rod (1 to 3) | | |

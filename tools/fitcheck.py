@@ -13,7 +13,7 @@ from trimesh.transformations import rotation_matrix as rot, translation_matrix a
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 X, Y, Z = [1, 0, 0], [0, 1, 0], [0, 0, 1]
 SEAT, T = 11.0, 6.0
-STANDOFF, TRACK_T = 9.2, 2.4
+STANDOFF, TRACK_T = 9.6, 2.4
 
 
 def load(name):
@@ -47,8 +47,9 @@ conn = load("connector_c8")
 rod = load("rod_80")
 seated = moved(rod, tr([SEAT, 0, 0]))
 expect("rod seated in socket", overlap(conn, seated), False)
-expect("rod pulled out 1 mm along its axis (ridge lock)", overlap(conn, moved(seated, tr([1.0, 0, 0]))), True)
-expect("rod lifted 1 mm out of the face (snap lips)", overlap(conn, moved(seated, tr([0, 0, 1.0]))), True)
+expect("rod pulled out 0.3 mm along its axis (ridge lock)", overlap(conn, moved(seated, tr([0.3, 0, 0]))), True)
+expect("rod lifted 0.3 mm out of the face (lips hold it)", overlap(conn, moved(seated, tr([0, 0, 0.3]))), True)
+expect("rod pushed 0.3 mm sideways (finger wall)", overlap(conn, moved(seated, tr([0, 0.3, 0]))), True)
 expect("rod through the centre hole", overlap(conn, moved(rod, tr([-20, 0, -3]), rot(np.pi/2, Y), tr([0, 0, 3]))), False)
 
 # 1b. graded test coupon: every grade must seat a rod and still hold it ------
@@ -56,8 +57,15 @@ cp = load("coupon_socket5")
 short = load("rod_57")
 for i in range(5):
     r = moved(short, tr([SEAT, 0, 0]), rot(np.radians(72*i), Z))
-    expect(f"test coupon grade {i + 1}: rod seated", overlap(cp, r), False)
-    expect(f"test coupon grade {i + 1}: rod lifted 1 mm (snap lips)", overlap(cp, moved(r, tr([0, 0, 1.0]))), True)
+    if i < 4:
+        expect(f"test coupon grade {i + 1}: rod seated", overlap(cp, r), False)
+    else:       # grade 5 is a deliberate squeeze: a thin skin of overlap, nothing more
+        v = overlap(cp, r)
+        ok = 0.05 < v < 6.0
+        results.append(ok)
+        print(f"{'PASS' if ok else 'FAIL'}  {'test coupon grade 5: rod seated (squeeze fit only)':58s} {v:7.3f} mm3")
+    expect(f"test coupon grade {i + 1}: rod lifted 0.3 mm (lips hold it)", overlap(cp, moved(r, tr([0, 0, 0.3]))), True)
+    expect(f"test coupon grade {i + 1}: rod pulled 0.3 mm out (ridge lock)", overlap(cp, moved(r, tr([0.3*np.cos(np.radians(72*i)), 0.3*np.sin(np.radians(72*i)), 0]))), True)
 for g in (1, 2, 3):
     a_ = moved(load(f"coupon_interlock_{g}"), tr([0, 0, -T/2]))
     v = overlap(a_, moved(a_, rot(np.pi/2, X), rot(np.pi, Z)))

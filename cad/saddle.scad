@@ -9,16 +9,17 @@
 //   collar         : small ring that stops a saddle walking along its rod.
 include <params.scad>
 
-slot_h = rod_af/cos(22.5) + 0.3;      // rod can rotate inside
+slot_h = rod_cd + 0.3;                // rod can rotate inside
 r_i = slot_h/2;
 r_o = r_i + sad_wall;
 arm_x = tie_w/2 + 0.1;                // inner face of the fork arms
 
-module rod_clip_2d(play, snap = sad_snap) {
+// bore: inner radius; the collar passes a smaller one so it grips the rod
+module rod_clip_2d(play, snap = sad_snap, bore = r_i) {
     open = rod_af/2 - snap;
     difference() {
         hull() for (sx = [-1, 1]) translate([sx*play, 0]) circle(r = r_o);
-        hull() for (sx = [-1, 1]) translate([sx*play, 0]) circle(r = r_i);
+        hull() for (sx = [-1, 1]) translate([sx*play, 0]) circle(r = bore);
         polygon([[-open, 0], [open, 0], [open, -r_o + 0.7], [open + 0.9, -r_o - 0.01],
                  [-open - 0.9, -r_o - 0.01], [-open, -r_o + 0.7]]);
     }
@@ -63,7 +64,7 @@ module saddle(riser = 0, play = slot_play, snap = sad_snap, bb = barb, marks = 0
     linear_extrude(sad_w) saddle_2d(riser, play, snap, bb, marks);
 }
 module bumper() { linear_extrude(sad_w) bumper_2d(); }
-module collar() { linear_extrude(4) rod_clip_2d(0, 0.5); }
+module collar() { linear_extrude(4) rod_clip_2d(0, 0.5, rod_cd/2 - 0.15); }
 
 part   = "saddle";    // saddle | collar | bumper
 riser  = 0;
