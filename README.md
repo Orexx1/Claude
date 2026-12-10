@@ -19,6 +19,7 @@ K'Nex pieces.
 | Path | What it is |
 |---|---|
 | `docs/TEST_PLATES.md` | **Start here**: two tolerance test plates and how to read them |
+| `docs/PARTS_GUIDE.pdf` | Every part pictured with its name, and the test plates with each piece numbered |
 | `docs/PRINT_PLAN.md` | The plan: materials, slicer settings, calibration, print batches, assembly, tuning |
 | `stl/` | Every part, already exported in its print orientation |
 | `cad/` | Parametric OpenSCAD sources; all dimensions live in `cad/params.scad` |
@@ -26,6 +27,7 @@ K'Nex pieces.
 | `layout/out/camelback/` | Full layout with a hill, same contents |
 | `layout/coaster_layout.py` | Generator that produced both layouts; edit the profile to design your own |
 | `tools/build.py` | Re-exports all STLs and preview images from the CAD |
+| `tools/parts_guide.py` | Rebuilds the parts guide PDF |
 | `tools/fitcheck.py` | Places parts in their assembled positions and tests every fit |
 
 ## The two layouts
