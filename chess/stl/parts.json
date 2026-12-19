@@ -1,0 +1,299 @@
+{
+ "board_black": {
+  "object": "board",
+  "colour": "black",
+  "size_mm": [
+   260.0,
+   260.0,
+   8.0
+  ],
+  "volume_cm3": 286.5,
+  "bodies": 1
+ },
+ "board_gold": {
+  "object": "board",
+  "colour": "gold",
+  "size_mm": [
+   260.0,
+   260.0,
+   1.6
+  ],
+  "volume_cm3": 5.1,
+  "bodies": 88
+ },
+ "board_white": {
+  "object": "board",
+  "colour": "white",
+  "size_mm": [
+   240.0,
+   240.0,
+   1.6
+  ],
+  "volume_cm3": 46.1,
+  "bodies": 32
+ },
+ "side_right_black": {
+  "object": "side_right",
+  "colour": "black",
+  "size_mm": [
+   260.0,
+   32.3,
+   6.0
+  ],
+  "volume_cm3": 23.7,
+  "bodies": 1
+ },
+ "side_right_gold": {
+  "object": "side_right",
+  "colour": "gold",
+  "size_mm": [
+   260.0,
+   32.3,
+   1.6
+  ],
+  "volume_cm3": 1.4,
+  "bodies": 2
+ },
+ "side_left_black": {
+  "object": "side_left",
+  "colour": "black",
+  "size_mm": [
+   260.0,
+   32.3,
+   6.0
+  ],
+  "volume_cm3": 24.4,
+  "bodies": 1
+ },
+ "side_left_gold": {
+  "object": "side_left",
+  "colour": "gold",
+  "size_mm": [
+   260.0,
+   32.3,
+   1.6
+  ],
+  "volume_cm3": 0.7,
+  "bodies": 6
+ },
+ "front_white_black": {
+  "object": "front_white",
+  "colour": "black",
+  "size_mm": [
+   253.2,
+   31.5,
+   6.0
+  ],
+  "volume_cm3": 22.1,
+  "bodies": 1
+ },
+ "front_white_gold": {
+  "object": "front_white",
+  "colour": "gold",
+  "size_mm": [
+   244.3,
+   31.5,
+   1.6
+  ],
+  "volume_cm3": 0.8,
+  "bodies": 3
+ },
+ "front_black_black": {
+  "object": "front_black",
+  "colour": "black",
+  "size_mm": [
+   253.2,
+   31.5,
+   6.0
+  ],
+  "volume_cm3": 22.4,
+  "bodies": 1
+ },
+ "front_black_gold": {
+  "object": "front_black",
+  "colour": "gold",
+  "size_mm": [
+   253.2,
+   31.5,
+   1.6
+  ],
+  "volume_cm3": 0.4,
+  "bodies": 7
+ },
+ "test_tile_black": {
+  "object": "test_tile",
+  "colour": "black",
+  "size_mm": [
+   71.0,
+   71.0,
+   5.0
+  ],
+  "volume_cm3": 21.9,
+  "bodies": 1
+ },
+ "test_tile_gold": {
+  "object": "test_tile",
+  "colour": "gold",
+  "size_mm": [
+   71.0,
+   71.0,
+   1.6
+  ],
+  "volume_cm3": 0.3,
+  "bodies": 7
+ },
+ "test_tile_white": {
+  "object": "test_tile",
+  "colour": "white",
+  "size_mm": [
+   61.0,
+   61.0,
+   1.6
+  ],
+  "volume_cm3": 3.0,
+  "bodies": 4
+ },
+ "frame": {
+  "object": "frame",
+  "colour": "frame",
+  "size_mm": [
+   254.0,
+   254.0,
+   32.3
+  ],
+  "volume_cm3": 289.1,
+  "bodies": 1
+ },
+ "drawer": {
+  "object": "drawer",
+  "colour": "frame",
+  "size_mm": [
+   243.0,
+   124.5,
+   28.5
+  ],
+  "volume_cm3": 110.4,
+  "bodies": 1
+ },
+ "tray": {
+  "object": "tray",
+  "colour": "felt",
+  "size_mm": [
+   238.2,
+   117.7,
+   16.1
+  ],
+  "volume_cm3": 362.6,
+  "bodies": 1
+ },
+ "pawn_body": {
+  "object": "pawn",
+  "colour": "body",
+  "size_mm": [
+   17.0,
+   17.0,
+   33.8
+  ],
+  "volume_cm3": 2.6,
+  "bodies": 1
+ },
+ "rook_body": {
+  "object": "rook",
+  "colour": "body",
+  "size_mm": [
+   20.0,
+   20.0,
+   40.0
+  ],
+  "volume_cm3": 7.3,
+  "bodies": 1
+ },
+ "knight_body": {
+  "object": "knight",
+  "colour": "body",
+  "size_mm": [
+   20.0,
+   23.6,
+   46.4
+  ],
+  "volume_cm3": 6.1,
+  "bodies": 1
+ },
+ "knight_gold": {
+  "object": "knight",
+  "colour": "gold",
+  "size_mm": [
+   4.8,
+   9.7,
+   10.8
+  ],
+  "volume_cm3": 0.1,
+  "bodies": 1
+ },
+ "bishop_body": {
+  "object": "bishop",
+  "colour": "body",
+  "size_mm": [
+   20.0,
+   20.0,
+   48.5
+  ],
+  "volume_cm3": 4.5,
+  "bodies": 1
+ },
+ "bishop_gold": {
+  "object": "bishop",
+  "colour": "gold",
+  "size_mm": [
+   3.4,
+   1.8,
+   3.5
+  ],
+  "volume_cm3": 0.0,
+  "bodies": 1
+ },
+ "queen_body": {
+  "object": "queen",
+  "colour": "body",
+  "size_mm": [
+   22.0,
+   22.0,
+   45.6
+  ],
+  "volume_cm3": 5.3,
+  "bodies": 2
+ },
+ "queen_gold": {
+  "object": "queen",
+  "colour": "gold",
+  "size_mm": [
+   12.8,
+   12.8,
+   18.0
+  ],
+  "volume_cm3": 0.6,
+  "bodies": 2
+ },
+ "king_body": {
+  "object": "king",
+  "colour": "body",
+  "size_mm": [
+   23.0,
+   23.0,
+   47.6
+  ],
+  "volume_cm3": 6.3,
+  "bodies": 2
+ },
+ "king_gold": {
+  "object": "king",
+  "colour": "gold",
+  "size_mm": [
+   11.2,
+   11.2,
+   31.3
+  ],
+  "volume_cm3": 0.7,
+  "bodies": 2
+ }
+}

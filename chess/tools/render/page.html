@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
+
+const P = JSON.parse(decodeURIComponent(location.hash.slice(1)));
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(P.scale || 1);
+renderer.setSize(P.w, P.h);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(P.bg || '#d9d4cb');
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.75;
+
+const sun = new THREE.DirectionalLight(0xfff4e0, 2.2);
+sun.position.set(-250, -350, 600);
+sun.castShadow = true;
+sun.shadow.mapSize.set(4096, 4096);
+const s = 400; Object.assign(sun.shadow.camera, { left: -s, right: s, top: s, bottom: -s, near: 10, far: 2000 });
+sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.3;
+scene.add(sun);
+
+const cam = new THREE.PerspectiveCamera(P.fov || 30, P.w / P.h, 1, 5000);
+cam.up.set(0, 0, 1);
+cam.position.set(...P.eye);
+cam.lookAt(new THREE.Vector3(...P.target));
+
+const MAT = {
+  gold:  { color: '#d6a945', metalness: 0.9, roughness: 0.28 },
+  black: { color: '#0d0d0e', metalness: 0.0, roughness: 0.22 },
+  white: { color: '#eee8da', metalness: 0.0, roughness: 0.32 },
+  grey:  { color: '#8f8f8f', metalness: 0.0, roughness: 0.3 },
+  frame: { color: '#1a1a1b', metalness: 0.0, roughness: 0.55 },
+  felt:  { color: '#3b0f14', metalness: 0.0, roughness: 0.95 },
+};
+new GLTFLoader().load('/scene.glb', (g) => {
+  g.scene.traverse((o) => {
+    if (!o.isMesh) return;
+    const key = Object.keys(MAT).find((k) => o.name.includes(k)) || 'frame';
+    o.material = new THREE.MeshPhysicalMaterial({ ...MAT[key], clearcoat: key === 'black' ? 0.4 : 0 });
+    o.geometry = toCreasedNormals(o.geometry, Math.PI / 5);
+    o.castShadow = true; o.receiveShadow = true;
+  });
+  scene.add(g.scene);
+  if (P.floor !== false) {
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000),
+      new THREE.ShadowMaterial({ opacity: 0.28 }));
+    floor.position.z = P.floorZ || 0; floor.receiveShadow = true; scene.add(floor);
+  }
+  renderer.render(scene, cam);
+  document.title = 'done';
+});
+</script></body></html>

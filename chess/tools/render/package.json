@@ -1,0 +1,7 @@
+{
+  "name": "chess-render",
+  "private": true,
+  "type": "module",
+  "description": "Headless three.js renderer for the chess cabinet previews",
+  "dependencies": { "three": "^0.170.0" }
+}

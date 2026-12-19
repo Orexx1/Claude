@@ -1,5 +1,7 @@
 # Rod-and-connector roller coaster for 3D printing
 
+> Also in this repository: [a marble chess cabinet for the Snapmaker U1](chess/README.md).
+
 A construction-toy coaster in the spirit of K'Nex: snap rods, flat connectors
 that lock together into 3D joints, flexible ladder track and a rolling car.
 Every part prints without supports on a 220 x 220 mm bed.
